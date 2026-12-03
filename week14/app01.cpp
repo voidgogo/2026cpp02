@@ -1,29 +1,31 @@
-#include <vector>
+#include <list>
 #include <iostream>
-#include <iomanip>
 using namespace std;
 
 int main()
 {
-    int rows = 10;
-    int cols = 10;
-    vector<vector<int>> table(rows, vector <int>(cols));
+    list<int> lst;
+    //list<int> lst(5);  // 5개의 공간에 초기값 0을 할당 하고 시작
+    int value;
 
-    for (int i = 0; i < rows; i++)
+    for (int i = 0; i < 5; i++)
     {
-        for (int j = 0; j < cols; j++)
-        {
-            table[i].at(j) = i * j;
-        }
+        //lst.at(i+1);  // vector와 deque만 지원
+        //lst[i] = i + 1;  // vector와 deque만 지원
+        lst.push_back(i + 1);
     }
-
-    for (int i = 0; i < rows; i++)
+    //list<int>::iterator iter1;    
+    //for (iter1 = lst.begin(); iter1 != lst.end(); iter1++)
+    for (auto iter1 = lst.begin(); iter1 != lst.end(); iter1++)
     {
-        for (int j = 0; j < cols; j++)
-        {
-            cout << setw(4) << table[i][j] << " ";
-        }
-        cout << endl;
+        cout << *iter1 << "  ";
+    }
+    cout << endl;
+    //list<int>::reverse_iterator iter2;
+    //for (iter2 = lst.rbegin(); iter2 != lst.rend(); iter2++)
+    for (list<int>::reverse_iterator iter2 = lst.rbegin(); iter2 != lst.rend(); iter2++)
+    {
+        cout << *iter2 << "  ";
     }
     return 0;
 }
