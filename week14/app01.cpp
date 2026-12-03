@@ -11,11 +11,13 @@ int main()
     {        
         vec0[i] = i * i;  //vec.at(i) = i * i;
     }
-    vector<int> vec1(vec0);  // copy constructor
+    //vector<int> vec1 = vec0;  // operator overloading
+
+    vector<int> vec1(7, 9);  // parameter constructor
     for(iter = vec1.begin() ; iter != vec1.end() ; ++iter)
     {
     cout << setw(3) << *iter;
     }
-    cout << endl;
+    cout << '\n' << vec1.size() << endl;
     return 0;
 }
