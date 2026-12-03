@@ -5,14 +5,14 @@ using namespace std;
 
 int main()
 {
-    vector<int> vec(5);
+    vector<int> vec0(5);
     vector<int>::iterator iter;
     for (int i = 0; i < 5; i++)
-    {
-        //vec.at(i) = i * i;
-        vec[i] = i * i;
+    {        
+        vec0[i] = i * i;  //vec.at(i) = i * i;
     }
-    for(iter = vec.begin() ; iter != vec.end() ; ++iter)
+    vector<int> vec1(vec0);  // copy constructor
+    for(iter = vec1.begin() ; iter != vec1.end() ; ++iter)
     {
     cout << setw(3) << *iter;
     }
