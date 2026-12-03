@@ -5,19 +5,25 @@ using namespace std;
 
 int main()
 {
-    vector<int> vec0(5);
-    vector<int>::iterator iter;
-    for (int i = 0; i < 5; i++)
-    {        
-        vec0[i] = i * i;  //vec.at(i) = i * i;
-    }
-    //vector<int> vec1 = vec0;  // operator overloading
+    int rows = 10;
+    int cols = 10;
+    vector<vector<int>> table(rows, vector <int>(cols));
 
-    vector<int> vec1(7, 9);  // parameter constructor
-    for(iter = vec1.begin() ; iter != vec1.end() ; ++iter)
+    for (int i = 0; i < rows; i++)
     {
-    cout << setw(3) << *iter;
+        for (int j = 0; j < cols; j++)
+        {
+            table[i].at(j) = i * j;
+        }
     }
-    cout << '\n' << vec1.size() << endl;
+
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            cout << setw(4) << table[i][j] << " ";
+        }
+        cout << endl;
+    }
     return 0;
 }
